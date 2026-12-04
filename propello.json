@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "app",
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "integrations": [
+    {
+      "type": "d1",
+      "binding": "DB",
+      "reason": "Stores accounts, sessions, and notes"
+    },
+    {
+      "type": "secret",
+      "name": "AUTH_SECRET",
+      "reason": "Signs and protects user sessions"
+    }
+  ],
+  "release": [
+    {
+      "id": "build",
+      "run": "pnpm build",
+      "artifact": ".cloudflare/output/v1",
+      "reason": "Compiles the Worker and its static assets"
+    },
+    {
+      "id": "check",
+      "run": "propello check --out .propello/report",
+      "report": ".propello/report",
+      "reason": "Checks app security and database migrations and attaches a release report"
+    },
+    {
+      "id": "migrate",
+      "use": "d1.migrate",
+      "with": {
+        "binding": "DB"
+      },
+      "reason": "Applies the database schema for this release"
+    },
+    {
+      "id": "candidate",
+      "use": "deploy.candidate",
+      "reason": "Deploys a private candidate Worker"
+    },
+    {
+      "id": "smoke",
+      "use": "smoke",
+      "with": {
+        "paths": [
+          "/",
+          "/api/auth/get-session"
+        ]
+      },
+      "reason": "Checks that the candidate serves its main routes"
+    },
+    {
+      "id": "switch",
+      "use": "switch",
+      "reason": "Makes the checked candidate live"
+    }
+  ]
+}
