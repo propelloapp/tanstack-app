@@ -1,9 +1,12 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
-import { getRequestHeaders, getRequestUrl } from "@tanstack/react-start/server";
+import { getRequest } from "@tanstack/react-start/server";
 import { auth } from "./auth.server";
 
-const getSession = createServerOnlyFn(async () => auth(getRequestUrl().origin).api.getSession({ headers: getRequestHeaders() }));
+const getSession = createServerOnlyFn(async () => {
+  const request = getRequest();
+  return auth(new URL(request.url).origin).api.getSession({ headers: request.headers });
+});
 
 const getAuthState = createServerFn({ method: "GET" }).handler(async () => {
   const session = await getSession();

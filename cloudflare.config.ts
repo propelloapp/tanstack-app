@@ -9,7 +9,7 @@ const declaredSecrets = Object.fromEntries(declaredEnv.map(({ name }) => [name, 
 export default defineConfig({
   worker: {
     name: "app",
-    entrypoint: "@tanstack/react-start/server-entry",
+    entrypoint: "./src/server.ts",
     compatibilityDate: "2026-11-17",
     compatibilityFlags: ["nodejs_compat"],
     env: {
