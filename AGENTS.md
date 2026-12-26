@@ -29,3 +29,12 @@ Run `pnpm typecheck` after editing `propello.json` or `cloudflare.config.ts` to 
 - `src/data/site.ts` — app name and metadata.
 - `cloudflare.config.ts` — local Worker bindings for `cf dev` and `cf build`. Automatically binds every key in `propello.json` `env.required` and `env.optional` from `.dev.vars` (keep `.dev.vars` out of Git).
 - `propello.json` — declared integrations, env vars, and release steps.
+
+## Conventions
+
+- Start every server function or server route that touches someone's data with `const userId = await currentUserId()` (from `@/lib/auth`), then filter by `userId`. The `_app.tsx` guard protects the page only; anyone can call a server function by URL.
+- Validate server function input with `.validator(…)`, as in `src/lib/notes.ts`.
+- Extend Better Auth in `src/lib/auth.server.ts` (its plugins add OAuth, magic links, and organizations) instead of building sign-in, sessions, or password storage.
+- Read secrets from `env` (`cloudflare:workers`) in server functions, server routes, and `.server.ts` files only. Components and `VITE_` variables end up in the browser.
+- To change the database: edit `src/db/schema.ts`, run `pnpm db:generate`, read the new SQL in `migrations/`, and commit both with the code that uses them. `pnpm dev` applies migrations locally.
+- Give every column with `.references()` an index: `index("…").on(table.column)`. A unique index or primary key also counts.
