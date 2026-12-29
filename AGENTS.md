@@ -6,7 +6,7 @@ TanStack Start web app on Cloudflare Workers with React 19, Tailwind CSS, shadcn
 
 - `pnpm dev` — apply local D1 migrations, ensure a local dev secret, and run `cf dev`
 - `pnpm typecheck` — regenerate Worker `Env` types (`cf workers types`, `scripts/env-types.ts`) and run `tsc -p .`
-- `pnpm test` — run Vitest (`vitest run`)
+- `pnpm test` — run Vitest (`vitest run`) on `test/`, with a fresh local D1 built from `migrations/` and placeholder values for required env vars and secrets. Add other bindings a test needs, such as R2 or a rate limit, in `vitest.config.ts`
 - `pnpm build` — build for Cloudflare with `cf build`
 - `pnpm db:generate` — generate a Drizzle SQL migration into `migrations/`
 - `pnpm db:migrate:local` — apply `migrations/` to the local D1 database
@@ -38,3 +38,5 @@ Run `pnpm typecheck` after editing `propello.json` or `cloudflare.config.ts` to 
 - Read secrets from `env` (`cloudflare:workers`) in server functions, server routes, and `.server.ts` files only. Components and `VITE_` variables end up in the browser.
 - To change the database: edit `src/db/schema.ts`, run `pnpm db:generate`, read the new SQL in `migrations/`, and commit both with the code that uses them. `pnpm dev` applies migrations locally.
 - Give every column with `.references()` an index: `index("…").on(table.column)`. A unique index or primary key also counts.
+- Every release runs `pnpm test` first, and stops if a test fails or there are none. Fix the cause: don't delete or skip the test. Change a test only when you changed what it covers on purpose, such as replacing the starter notes (`test/db.test.ts`).
+- Add a test in `test/` for important new behavior, such as who can see or change someone's data. Tests can't import files that use `createServerFn`: put the logic in a function that takes `userId`, in its own file, and test that.

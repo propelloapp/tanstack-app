@@ -19,6 +19,11 @@
   ],
   "release": [
     {
+      "id": "test",
+      "run": "pnpm test",
+      "reason": "Runs the app's tests, to catch a change that breaks sign-in or the database"
+    },
+    {
       "id": "build",
       "run": "pnpm build",
       "artifact": ".cloudflare/output/v1",
