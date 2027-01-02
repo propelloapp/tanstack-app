@@ -5,3 +5,8 @@ allowBuilds:
   workerd: true
   # drizzle-kit's bundler.
   esbuild: true
+
+# Remove once Cloudflare and Drizzle Kit resolve patched versions themselves.
+overrides:
+  'ws@8.23.1': ^8.23.4
+  '@esbuild-kit/core-utils>esbuild': ^0.25.12

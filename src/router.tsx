@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/brand";
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
@@ -11,12 +12,11 @@ export function getRouter() {
     defaultPreload: "intent",
     scrollRestoration: true,
     defaultNotFoundComponent: () => (
-      <main className="mx-auto max-w-xl px-6 py-24 text-center">
-        <h1 className="text-3xl font-semibold">Page not found</h1>
-        <p className="mt-2 text-muted-foreground">There's nothing at this address.</p>
-        <a href="/" className="mt-6 inline-block underline underline-offset-4">
-          Back to the home page
-        </a>
+      <main className="mx-auto flex min-h-svh max-w-xl flex-col items-center justify-center gap-6 px-6 text-center">
+        <title>Page not found</title>
+        <Wordmark />
+        <h1 className="heading">Page not found</h1>
+        <a href="/" className="link">Back to home</a>
       </main>
     ),
   });

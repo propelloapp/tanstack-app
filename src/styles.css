@@ -1,30 +1,30 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Design tokens (shadcn/ui's): change these to give the app its own look. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.44 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --radius: .75rem;
+  --background: #fffdf4;
+  --foreground: #191a13;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #ffd341;
+  --primary-foreground: var(--foreground);
+  --secondary: #edf4dd;
+  --secondary-foreground: var(--foreground);
+  --muted: #f4f1e5;
+  --muted-foreground: #53554b;
+  --accent: #ecf2df;
+  --accent-foreground: var(--foreground);
+  --destructive: #af2527;
+  --border: #d8d7c8;
+  --input: #96978c;
+  --ring: #196134;
 }
 
 .dark {
@@ -49,6 +49,9 @@
 }
 
 @theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --text-color-primary: var(--ring);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -79,6 +82,41 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+    letter-spacing: -.014em;
   }
+}
+
+@layer base {
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: #ffea8e; color: #191a13; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .page {
+    display: flex;
+    flex-direction: column;
+    width: min(89%, 73rem);
+    min-height: 100svh;
+    margin-inline: auto;
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 680;
+    line-height: 1.08;
+    letter-spacing: -.05em;
+    text-wrap: balance;
+  }
+  .link {
+    font-weight: 600;
+    color: var(--ring);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .link:hover { text-decoration-thickness: 2px; }
 }

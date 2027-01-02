@@ -1,16 +1,11 @@
-/**
- * What the app says about itself: its name, what it's for, and who to write to. The home page, the
- * page titles, the sitemap and the Privacy and Terms pages read it. Replace the placeholders.
- */
+/** Replace the sample identity, favicon and illustration when adapting the starter. */
 export const site = {
-  name: "My app",
-  tagline: "A short line about what it does.",
-  description: "One or two sentences on what this app is and who it's for. Search engines and social cards show this.",
-  /** Where people write to (the Privacy and Terms pages show it). */
-  contactEmail: "hello@example.com",
-  /** The owner, for the Privacy and Terms pages. */
-  owner: "The owner of this app",
+  name: "Jotbook",
+  tagline: "Notes on the go.",
+  description: "One private notebook for your lists and ideas, on any device.",
+  /** Set these to the app operator's details before publishing. */
+  contactEmail: "",
+  owner: "",
 };
 
-/** Pages the sitemap lists (public ones only; the signed-in pages aren't). */
 export const publicPages = ["/", "/privacy", "/terms"] as const;

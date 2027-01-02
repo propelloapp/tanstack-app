@@ -23,10 +23,11 @@ Run `pnpm typecheck` after editing `propello.json` or `cloudflare.config.ts` to 
 ## Layout
 
 - `src/routes/` — file routes; signed-in pages under `src/routes/_app/` (guarded by `_app.tsx`), admin pages under `src/routes/_admin/`, Better Auth handler under `src/routes/api/auth/`.
-- `src/lib/` — server functions (`createServerFn`), Better Auth (`auth.server.ts`, `auth.ts`, `auth-client.ts`), and starter `notes.ts`.
+- `src/lib/` — server functions (`createServerFn`), Better Auth (`auth.server.ts`, `auth.ts`, `auth-client.ts`), and the note service (`notes.ts`, `note-store.server.ts`).
 - `src/db/schema.ts` and `migrations/` — Drizzle schema and SQL migrations (accounts, sessions, starter notes).
 - `src/components/ui/` and `src/styles.css` — shadcn/ui components and theme styles.
-- `src/data/site.ts` — app name and metadata.
+- `src/data/site.ts` — app identity, and operator details. Replace the sample branding here and in `public/favicon.svg` and `public/jotbook.webp` when adapting the starter. Review Privacy and Terms for the actual app.
+- `src/components/auth-form.tsx` — shared email/password form for sign-up and sign-in. Accounts belong to this app alone.
 - `cloudflare.config.ts` — local Worker bindings for `cf dev` and `cf build`. Automatically binds every key in `propello.json` `env.required` and `env.optional` from `.dev.vars` (keep `.dev.vars` out of Git).
 - `propello.json` — declared integrations, env vars, and release steps.
 

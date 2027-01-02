@@ -1,6 +1,6 @@
 # Propello TanStack Start app starter
 
-A TanStack Start app for Cloudflare Workers with React, Tailwind CSS, shadcn/ui, and email and password sign-in with Better Auth. A signed-in dashboard demonstrates storing private notes in D1 with Drizzle ORM.
+A TanStack Start app for Cloudflare Workers with React, Tailwind CSS, shadcn/ui, and email and password sign-in with Better Auth. The sample app, Jotbook, lets users create, edit and delete their own notes in D1 with Drizzle ORM. Each instance has its own accounts, independent of the Propello hosting service.
 
 ## Run locally
 
@@ -14,6 +14,9 @@ pnpm dev
 The dev command applies the migrations to a local D1 database and creates an `AUTH_SECRET` in `.dev.vars` if needed. Open the local URL printed by the dev server, create an account, and add a note from the dashboard. Local development requires no Cloudflare account or credentials.
 
 ## Customize the app
+
+- Replace the sample name, operator and contact details in `src/data/site.ts`. Replace `public/favicon.svg` and `public/jotbook.webp` and review the privacy and terms pages before publishing.
+- The two account routes share `src/components/auth-form.tsx`. Better Auth handles email and password registration, login, session cookies and logout. Password reset and email verification need an email provider and are not configured here.
 
 - Edit routes in `src/routes/`, app metadata in `src/data/site.ts`, and theme styles in `src/styles.css`.
 - Edit the database schema in `src/db/schema.ts`. Run `pnpm db:generate` to generate a migration and `pnpm db:migrate:local` to apply it locally.
